@@ -6,5 +6,5 @@ This is a locally-run tool used for making HTTP requests.
 npm i
 npm run dev
 ```
-All changes will automatically be implemented on save.
+This app is bundled using Webpack. All changes will automatically be implemented on save.
 
