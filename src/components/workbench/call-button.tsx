@@ -27,7 +27,7 @@ export function CallButton() {
         <Button
             size="small"
             variant='contained'
-            style={{ height: 40 }}
+            sx={{ fontSize: 13, height: 30, width: 40 }}
             onClick={handleWebCall}
         >Call</Button>
     )

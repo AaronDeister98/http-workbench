@@ -25,8 +25,7 @@ export function WorkbenchInterface() {
         <div>
             <p style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', fontSize: 20, paddingBlockStart: 10, paddingBlockEnd: 10 }}>Make HTTP calls.</p>
             <Box sx={{ display: 'flex', flexDirection: 'row', alignItems: 'center', justifyContent: 'center' }} textAlign='center' padding={2}>
-                <UrlBar onChange={(url) => setRequestState({ url })} />
-                <CallButton />
+                <UrlBar />
             </Box>
             <Box sx={{ display: 'flex', flexDirection: 'row', alignItems: 'start', justifyContent: 'center' }}>
                 <RequestTabBox onChange={handleRequestChange} requestTabValue={requestTabValue} setRequestTabValue={setRequestTabValue} />

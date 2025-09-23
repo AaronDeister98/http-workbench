@@ -1,4 +1,4 @@
-import { Box, Tabs, Tab, TableContainer, Paper, Table, TableCell, TableRow, TableHead, TableBody } from "@mui/material";
+import { Box, Tabs, Tab, TableContainer, Paper, Table, TableCell, TableRow, TableHead, TableBody, Chip } from "@mui/material";
 import { AxiosRequestConfig, AxiosResponse } from "axios";
 import KeyValueInputTable from "./tables/params-table";
 import { RequestProps } from "./workbench-interface";
@@ -10,6 +10,7 @@ import { paramsStore } from "../state/request/params";
 import { themeStore } from "../theme";
 import JsonBlock from "./json-block";
 import { requestDataStore } from "../state/request/data";
+import { requestStore } from "../state/request/request";
 
 interface TabPanelProps {
     children?: React.ReactNode;
@@ -38,8 +39,7 @@ export function RequestTabBox(props: { onChange: (props: RequestProps) => void, 
     const { themeState } = useStore(themeStore)
     const { paramsState, setParamsState } = useStore(paramsStore);
     const { headersState, setHeadersState } = useStore(headersStore);
-    const { dataState, setDataState } = useStore(requestDataStore)
-
+    const { requestState, setRequestState } = useStore(requestStore);
     return (
         <Box padding={5} textAlign='center'>
             <h2>Request</h2>
@@ -59,7 +59,7 @@ export function RequestTabBox(props: { onChange: (props: RequestProps) => void, 
                 <AuthSelect onChange={onChange}></AuthSelect>
             </CustomTabPanel>
             <CustomTabPanel value={requestTabValue} index={3}>
-                <JsonBlock data={dataState} themeMode={themeState.palette.mode} readOnly={false} onChange={setDataState} />
+                <JsonBlock data={requestState.data} themeMode={themeState.palette.mode} readOnly={false} onChange={value => { setRequestState({ ...requestState, data: value }) }} />
             </CustomTabPanel>
         </Box>
     )
@@ -82,9 +82,21 @@ export function ResponseTabBox(props: { responseState?: AxiosResponse, responseT
     for (const entry of Object.entries(responseState.headers)) {
         headers.push(createData(entry[0], entry[1] as string));
     }
+    function getChipColor(status: number): "default" | "primary" | "secondary" | "error" | "info" | "success" | "warning" {
+        if (status >= 200 && status < 300) {
+            return 'success'
+        } else if (status >= 300 && status < 400) {
+            return 'info'
+        } else if (status >= 400 && status < 500) {
+            return 'warning'
+        } else if (status >= 500) {
+            return 'error'
+        }
+        return 'default'
+    }
     return (
         <Box padding={5} textAlign='center'>
-            <h2>Response</h2>
+            <Box sx={{ display: 'flex', flexDirection: 'row', alignItems: 'center', justifyContent: 'center' }} ><h2>Response</h2><Chip sx={{ margin: 1 }} color={getChipColor(responseState.status)} label={responseState.status}></Chip></Box>
             <Tabs value={responseTabValue} aria-label="Response Info" centered>
                 <Tab label='Headers' onClick={() => setResponseTabValue(0)} />
                 <Tab label='Body' onClick={() => setResponseTabValue(1)} />

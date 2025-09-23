@@ -7,6 +7,6 @@ export interface RequestState {
 }
 
 export const requestStore = create<RequestState>()((set) => ({
-    requestState: {} as AxiosRequestConfig,
+    requestState: { url: 'https://api.restful-api.dev/objects' } as AxiosRequestConfig,
     setRequestState: (attrs: AxiosRequestConfig) => set(() => ({ requestState: { ...attrs } }))
 }))

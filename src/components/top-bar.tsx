@@ -19,7 +19,10 @@ export function TopMenuBar() {
 
     const { themeState, setThemeState } = useStore(themeStore)
     const [drawerOpen, setDrawerOpen] = useState(false);
-    return (
+    return (<Box>
+        <AppBar position="static">
+            <h4 style={{ textAlign: 'center', margin: 1, color: 'red' }}>This is a work in progress.</h4>
+        </AppBar>
         <AppBar position="static">
             <Toolbar style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                 <div>
@@ -49,5 +52,6 @@ export function TopMenuBar() {
                 </IconButton>
             </Toolbar>
         </AppBar>
+    </Box>
     )
 }
