@@ -3,6 +3,7 @@ import { vscDarkPlus } from "react-syntax-highlighter/dist/esm/styles/prism";
 import { prism } from "react-syntax-highlighter/dist/esm/styles/prism";
 import Box from "@mui/material/Box";
 import Editor from '@monaco-editor/react'
+import { useState } from "react";
 
 interface JsonBlockProps {
     data: any;
@@ -17,7 +18,8 @@ export default function JsonBlock({
     readOnly = false,
     onChange,
 }: JsonBlockProps) {
-    const prettyJson = JSON.stringify(data, null, 2);
+    const [dataState, setDataState] = useState(data || {});
+    const prettyJson = JSON.stringify(dataState, null, 2);
 
     if (readOnly) {
         return (
@@ -72,7 +74,7 @@ export default function JsonBlock({
                 height='300px' // these are hardcoded right now due to the editor collapsing
                 width='600px'
                 language="json"
-                value={JSON.stringify(data, null, 2)}
+                value={JSON.stringify(dataState, null, 2)}
                 theme={themeMode === "dark" ? "vs-dark" : "light"}
                 options={{
                     minimap: { enabled: false },
@@ -84,6 +86,7 @@ export default function JsonBlock({
                     try {
                         const parsed = JSON.parse(val || "");
                         onChange?.(parsed);
+                        setDataState(parsed);
                     } catch {
                         // ignore invalid JSON
                     }
